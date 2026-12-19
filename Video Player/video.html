@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Video Player — H1 Media Player</title>
+        <link rel="icon" href="../Icon.jpg">
+        <link rel="stylesheet" href="video-js.css">
+        <link rel="stylesheet" href="../theme.css">
+        <link rel="stylesheet" href="video.css">
+    </head>
+
+    <body>
+        <div id="blur" class="app-shell">
+            <aside class="sidebar">
+                <div class="brand-header">
+                    <img src="../Icon.jpg" alt="H1" class="brand-logo">
+                    <div class="brand-text">
+                        <span class="app-title">H1 Player</span>
+                        <span class="brand-sub">Video Theater</span>
+                    </div>
+                </div>
+
+                <div class="sidebar-section">
+                    <span class="sidebar-label">Navigate</span>
+                    <div class="nav-buttons">
+                        <a href="../index.html"><button class="bt1">Home</button></a>
+                        <a href="../Audio Player/audio.html"><button id="vd" class="bt1">Audio</button></a>
+                        <div class="nav-active">Video</div>
+                    </div>
+                </div>
+
+                <div class="sidebar-section">
+                    <span class="sidebar-label">Library</span>
+                    <div class="sidebar-actions">
+                        <button class="bt menu-toggle-hidden" id="menu">Menu</button>
+                        <div class="menu sidebar-menu" id="cmenu">
+                            <div class="menu-card">
+                                <div class="element">
+                                    <div class="label" id="sel">Select</div>
+                                </div>
+                                <div class="element">
+                                    <div class="label" id="showf">Playlist</div>
+                                </div>
+                                <div class="element">
+                                    <div class="label" id="info">Info</div>
+                                </div>
+                                <div class="element">
+                                    <div class="label" id="yt">YT Stream</div>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="bottone" id="historyButton"><strong class="st">History</strong></button>
+                    </div>
+                </div>
+
+                <div class="volume-card">
+                    <div class="volume-header">
+                        <h2 id="vol">Volume</h2>
+                    </div>
+                    <input type="range" id="volumeSlider" min="0" max="1" step="0.01" value="1">
+                    <button class="bt" id="muteButton">Mute</button>
+                </div>
+            </aside>
+
+            <main class="video-main">
+                <header class="workspace-header">
+                    <div class="header-titles">
+                        <h1>Video Player</h1>
+                        <p class="header-sub">High-definition local playback &amp; YouTube stream</p>
+                    </div>
+                </header>
+
+                <div class="frame">
+                    <div id="if"></div>
+                    <video id="video" class="video-js vjs-default-skin" src="" controls></video>
+                    <div class="frame-picker">
+                        <input type="file" id="fileInput" class="hidden-file-input" accept=".mkv,video/*" multiple />
+                        <input type="file" id="folderInput" class="hidden-file-input" multiple webkitdirectory directory accept="video/*" />
+                        <label for="fileInput" class="bt1" id="file">File</label>
+                        <label for="folderInput" class="bt" id="folder">Folder</label>
+                    </div>
+                </div>
+
+                <div class="controls-dock">
+                    <div id="con">
+                        <div class="transport-group">
+                            <button class="bt" id="prev" title="Previous">&lt;</button>
+                            <button class="bt" id="backward" title="Back 20s">&lt;&lt;</button>
+                            <button class="bt" id="play">Play</button>
+                            <button class="bt" id="forward" title="Forward 20s">&gt;&gt;</button>
+                            <button class="bt" id="next" title="Next">&gt;</button>
+                            <button id="replay" class="bt" title="Replay">&#x21bb;</button>
+                        </div>
+                        <div class="boost-group">
+                            <label for="boost" id="boo">Volume Boost</label>
+                            <button id="boost" class="bt">Off</button>
+                        </div>
+                    </div>
+
+                    <div id="con2">
+                        <input type="text" id="searchBar" class="input2" placeholder="Paste YouTube URL to stream...">
+                        <button class="bt1" id="stream">Stream</button>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <div class="recom" id="playlist">
+            <div class="modal-header">
+                <h2>Video Playlist</h2>
+                <span>Queued Files</span>
+            </div>
+            <div id="plist"></div>
+            <div class="modal-footer">
+                <button class="bt" id="pclose">CLOSE</button>
+            </div>
+        </div>
+
+        <div class="recom" id="his">
+            <div class="modal-header">
+                <h2>Watch History</h2>
+                <span>Recent Videos</span>
+            </div>
+            <div id="hlist"></div>
+            <div class="modal-footer">
+                <button class="bt" id="hclose">CLOSE</button>
+                <button class="bt" id="clearHistory">CLEAR</button>
+            </div>
+        </div>
+
+        <div class="car" id="car">
+            <div class="modal-header">
+                <h2>Video Information</h2>
+                <span>File Metadata</span>
+            </div>
+            <div class="dat" id="dat">
+                <div class="da">
+                    <h3><strong>File Name</strong><p id="meta1"></p></h3>
+                    <h3><strong>Size</strong><p id="meta2"></p></h3>
+                    <h3><strong>Type</strong><p id="meta3"></p></h3>
+                    <h3><strong>Duration</strong><p id="meta4"></p></h3>
+                    <h3><strong>Resolution</strong><p id="meta5"></p></h3>
+                    <h3><strong>Bitrate</strong><p id="meta6"></p></h3>
+                </div>
+            </div>
+            <div class="car-footer">
+                <button class="bt1" id="close">Close</button>
+            </div>
+        </div>
+
+        <script src="video.min.js"></script>
+        <script src="video.js"></script>
+    </body>
+</html>

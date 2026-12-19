@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Audio Player — H1 Media Player</title>
+        <link rel="icon" href="../Icon.jpg">
+        <link rel="stylesheet" href="../theme.css">
+        <link rel="stylesheet" href="audio.css">
+        <link rel="stylesheet" href="audio2.css">
+    </head>
+    <body>
+        <div id="blur" class="app-shell">
+            <aside class="sidebar">
+                <div class="brand-header">
+                    <img src="../Icon.jpg" alt="H1" class="brand-logo">
+                    <div class="brand-text">
+                        <span class="app-title">H1 Player</span>
+                        <span class="brand-sub">Audio Studio</span>
+                    </div>
+                </div>
+
+                <div class="sidebar-section">
+                    <span class="sidebar-label">Navigate</span>
+                    <div class="nav-buttons">
+                        <a href="../index.html"><button class="bt1">Home</button></a>
+                        <div class="nav-active">Audio</div>
+                        <a href="../Video Player/video.html"><button id="vd" class="bt1">Video</button></a>
+                    </div>
+                </div>
+
+                <div class="sidebar-section">
+                    <span class="sidebar-label">Library</span>
+                    <div class="sidebar-actions">
+                        <button class="bt menu-toggle-hidden" id="menu">Menu</button>
+                        <div class="menu sidebar-menu" id="cmenu">
+                            <div class="menu-card">
+                                <div class="element">
+                                    <div class="label" id="fav">+ Favouritie</div>
+                                </div>
+                                <div class="element">
+                                    <div class="label" id="info">Info</div>
+                                </div>
+                                <div class="element">
+                                    <div class="label" id="showf">Favourities</div>
+                                </div>
+                                <div class="element">
+                                    <div class="label" id="rec">Recommended</div>
+                                </div>
+                                <div class="element">
+                                    <div class="label" id="stream">Stream</div>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="bottone" id="historyButton"><strong class="st">History</strong></button>
+                    </div>
+                </div>
+
+                <div class="volume-card">
+                    <div class="volume-header">
+                        <h2 id="vol">Volume</h2>
+                    </div>
+                    <input type="range" id="volumeSlider" min="0" max="1" step="0.01" value="1">
+                    <button class="bt" id="muteButton">Mute</button>
+                </div>
+            </aside>
+
+            <main class="audio-main">
+                <header class="workspace-header">
+                    <div class="header-titles">
+                        <h1>Audio Player</h1>
+                        <p class="header-sub">Lossless local playback &amp; streaming</p>
+                    </div>
+
+                    <div class="div1">
+                        <label class="toggele">
+                            <input type="checkbox" class="input" id="loop">
+                            <span class="slider"></span>
+                            <span class="l">LOOP</span>
+                        </label>
+                        <label class="shu">
+                            <span class="l" id="sx">SHUFFLE</span>
+                            <input type="checkbox" class="input" id="shuffle">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </header>
+
+                <div class="container">
+                    <section class="player-panel">
+                        <audio id="audio"></audio>
+
+                        <div class="wave-stage">
+                            <div class="stage-ring">
+                                <img id="playerAlbumArt" class="player-album-art" src="../Icon.jpg" alt="Album Art">
+                                <div class="art-overlay">
+                                    <div id="wave" class="wave-bars">
+                                        <span class="stroke"></span>
+                                        <span class="stroke"></span>
+                                        <span class="stroke"></span>
+                                        <span class="stroke"></span>
+                                        <span class="stroke"></span>
+                                        <span class="stroke"></span>
+                                        <span class="stroke"></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="track-meta">
+                            <span class="now-playing-badge">Now Playing</span>
+                            <h2 id="trackName" class="track-name">No - Track</h2>
+                        </div>
+
+                        <div class="seek-area">
+                            <input type="range" class="seek_slider" id="slider" max="99" min="0" value="0" />
+                            <div class="time-row">
+                                <span id="currentTime">0:00</span>
+                                <span id="totalDuration">0:00</span>
+                            </div>
+                        </div>
+
+                        <div class="transport-controls">
+                            <button id="prev" class="bt" title="Previous">&lt;</button>
+                            <button id="playpause" class="bt">Play</button>
+                            <button id="next" class="bt" title="Next">&gt;</button>
+                            <button id="replay" class="bt" title="Replay">&#x21bb;</button>
+                        </div>
+                    </section>
+
+                    <section class="playlist-panel">
+                        <div class="playlist-header">
+                            <div class="playlist-title-row">
+                                <h2 id="pr" class="pr">Playlist</h2>
+                                <div class="playlist-actions">
+                                    <label for="fileInput" class="bt" id="file">File</label>
+                                    <label for="folderInput" class="bt" id="folder">Folder</label>
+                                    <label class="bt" id="clearfav">Clear</label>
+                                </div>
+                            </div>
+                            <input type="file" id="fileInput" class="hidden-file-input" accept="audio/*" multiple />
+                            <input type="file" id="folderInput" class="hidden-file-input" multiple webkitdirectory directory accept="audio/*" />
+                            <input type="text" id="searchBar" class="input1" placeholder="Search audio tracks...">
+                        </div>
+                        <ul id="playlist"></ul>
+                    </section>
+                </div>
+            </main>
+        </div>
+
+        <div class="recom" id="recom">
+            <div class="modal-header">
+                <h2>Recommended</h2>
+                <span>Related Artists</span>
+            </div>
+            <div id="rlist"></div>
+            <div class="modal-footer">
+                <button class="bt" id="rclose">CLOSE</button>
+            </div>
+        </div>
+
+        <div class="recom" id="his">
+            <div class="modal-header">
+                <h2>Play History</h2>
+                <span>Recent Tracks</span>
+            </div>
+            <div id="hlist"></div>
+            <div class="modal-footer">
+                <button class="bt" id="hclose">CLOSE</button>
+                <button class="bt" id="clearHistory">CLEAR</button>
+            </div>
+        </div>
+
+        <div class="car" id="car">
+            <div class="modal-header">
+                <h2>Track Information</h2>
+                <span>Metadata</span>
+            </div>
+            <div class="car-content">
+                <img src="../Icon.jpg" class="albumArt" id="albumArt" alt="Album Art">
+                <div class="dat" id="dat">
+                    <div class="da">
+                        <h3><strong>Title</strong><p id="meta1"></p></h3>
+                        <h3><strong>Artist</strong><p id="meta2"></p></h3>
+                        <h3><strong>Album</strong><p id="meta3"></p></h3>
+                        <h3><strong>Year</strong><p id="meta4"></p></h3>
+                        <h3><strong>Duration</strong><p id="meta5"></p></h3>
+                        <h3><strong>Type</strong><p id="meta6"></p></h3>
+                        <h3><strong>Lossless</strong><p id="meta7"></p></h3>
+                        <h3><strong>Size</strong><p id="meta8"></p></h3>
+                        <h3><strong>Est. Bitrate</strong><p id="meta9"></p></h3>
+                        <h3><strong>Actual Bitrate</strong><p id="meta10"></p></h3>
+                    </div>
+                </div>
+            </div>
+            <div class="car-footer">
+                <button class="bt" id="refresh">&#x21bb;</button>
+                <button class="bt1" id="close">Close</button>
+            </div>
+        </div>
+
+        <script src="audio.js"></script>
+    </body>
+</html>

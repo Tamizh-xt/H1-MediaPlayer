@@ -1,0 +1,286 @@
+/* Video Player — Theater Layout */
+
+.video-main {
+  padding: clamp(1.25rem, 3vw, 2.25rem);
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  min-width: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  justify-content: center;
+}
+
+.workspace-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.header-titles h1 {
+  color: var(--text-primary);
+  font-size: clamp(1.4rem, 2.5vw, 1.85rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.header-sub {
+  color: var(--text-muted);
+  font-size: 0.86rem;
+  margin-top: 0.18rem;
+}
+
+/* Cinema Stage */
+.frame {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: clamp(260px, 66vh, 660px);
+  border-radius: var(--radius-xl);
+  background:
+    radial-gradient(circle at 50% 45%, rgba(37, 99, 235, 0.16), transparent 62%),
+    #070c18;
+  border: 1px solid var(--border-default);
+  box-shadow: var(--shadow-lg), 0 0 42px rgba(37, 99, 235, 0.16);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}
+
+#if {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 20;
+  pointer-events: auto;
+}
+
+#if:empty {
+  pointer-events: none;
+}
+
+#if iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+#video,
+.frame .video-js {
+  position: absolute !important;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+  z-index: 5;
+  visibility: hidden;
+}
+
+.frame-picker {
+  position: relative;
+  z-index: 30;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 1.5rem;
+  pointer-events: none;
+}
+
+#file,
+#folder {
+  min-width: 136px;
+  min-height: 46px;
+  padding: 0.65rem 1.5rem;
+  font-size: 0.88rem;
+  letter-spacing: 0.06em;
+  pointer-events: auto;
+}
+
+#folder {
+  background: rgba(15, 24, 42, 0.88);
+  border-color: var(--border-default);
+}
+
+/* Control Dock */
+.controls-dock {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: center;
+  width: 100%;
+  padding: 0.95rem 1.2rem;
+  border-radius: var(--radius-lg);
+  background: rgba(15, 24, 42, 0.9);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-md);
+}
+
+.controls-dock > #con,
+.controls-dock > #con2 {
+  grid-area: 1 / 1;
+}
+
+#con {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem 1.25rem;
+  width: 100%;
+}
+
+.transport-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.transport-group .bt {
+  min-width: 44px;
+  height: 42px;
+  border-radius: var(--radius-pill);
+  padding: 0 0.85rem;
+}
+
+#play {
+  min-width: 112px;
+  height: 44px;
+  background: linear-gradient(135deg, #2563eb 0%, #0ea5e9 100%);
+  border-color: rgba(125, 211, 252, 0.55);
+  color: #ffffff;
+  font-size: 0.88rem;
+  letter-spacing: 0.07em;
+  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.42);
+}
+
+#play:hover {
+  filter: brightness(1.1);
+  box-shadow: 0 8px 26px rgba(56, 189, 248, 0.5);
+}
+
+.boost-group {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.35rem 0.5rem 0.35rem 0.9rem;
+  border-radius: var(--radius-pill);
+  background: var(--bg-input);
+  border: 1px solid var(--border-subtle);
+}
+
+#boo {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+#boost {
+  min-width: 68px;
+  min-height: 32px;
+  padding: 0.25rem 0.8rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.76rem;
+}
+
+#con2 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  width: 100%;
+  visibility: hidden;
+}
+
+.input2 {
+  flex: 1 1 260px;
+  max-width: 680px;
+  min-width: 0;
+}
+
+#stream {
+  min-width: 128px;
+  min-height: 42px;
+}
+
+/* Video Metadata Modal Size */
+#car {
+  width: min(560px, 92vw);
+}
+
+#car .dat {
+  margin: 1.25rem;
+  width: auto;
+  max-height: 55vh;
+}
+
+@media (max-width: 1024px) {
+  .video-main {
+    min-height: auto;
+    justify-content: flex-start;
+  }
+
+  .frame {
+    max-height: 56vh;
+  }
+
+  #con {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 600px) {
+  .frame {
+    border-radius: var(--radius-md);
+  }
+
+  .controls-dock {
+    padding: 0.85rem;
+  }
+
+  .transport-group {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .transport-group .bt {
+    flex: 1 1 auto;
+    min-width: 42px;
+    padding: 0 0.55rem;
+    font-size: 0.78rem;
+  }
+
+  #play {
+    flex: 1.5 1 100px;
+  }
+
+  .boost-group {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  #con2 {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .input2 {
+    flex: none;
+    width: 100%;
+    max-width: none;
+  }
+
+  #stream {
+    width: 100%;
+  }
+}
