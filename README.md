@@ -65,3 +65,4 @@ It uses Electron Packager and writes output to `dist/`. The project has no autom
 ## Credential Handling
 
 `credentials.json` contains a private service-account key. Do not commit it to source control, publish it with releases, or share it publicly. The current build command includes the key as an extra resource, so review the packaging and credential-loading setup before distributing the app. If a key has been exposed, revoke it and create a replacement in Google Cloud.# H1-MediaPlayer
+# H1-MediaPlayer
